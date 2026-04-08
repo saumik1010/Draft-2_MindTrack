@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIND-TRACK — Personal Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IM+Fell+English:ital@0;1&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="day-mode">
+
+<!-- ███ DESK SCENE ███ -->
+<div id="desk-scene">
+  <div class="desk-texture"></div>
+  <div class="desk-lamp"></div>
+  <div class="desk-shadow"></div>
+</div>
+
+<!-- ███ LOGIN SCREEN ███ -->
+<div id="login-screen" class="active">
+  <div id="diary-3d-wrapper">
+
+    <!-- The closed diary book -->
+    <div id="diary-book" class="closed">
+      <div class="book-spine"></div>
+
+      <!-- FRONT COVER -->
+      <div class="book-cover front-cover" id="front-cover">
+        <div class="cover-inner">
+          <div class="cover-top-ornament">✦ ✦ ✦</div>
+          <div class="cover-brand">MIND·TRACK</div>
+          <div class="cover-tagline">A Private Journal</div>
+          <div class="cover-flourish">
+            <svg viewBox="0 0 200 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 15 Q50 5 100 15 Q150 25 190 15" stroke="#c8a96e" stroke-width="1" fill="none" opacity="0.6"/>
+              <circle cx="100" cy="15" r="3" fill="#c8a96e" opacity="0.8"/>
+              <circle cx="10" cy="15" r="2" fill="#c8a96e" opacity="0.5"/>
+              <circle cx="190" cy="15" r="2" fill="#c8a96e" opacity="0.5"/>
+            </svg>
+          </div>
+
+          <!-- Auth tabs -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+            <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Register</button>
+          </div>
+
+          <!-- Login Form -->
+          <div class="auth-form" id="form-login">
+            <div class="field-group">
+              <label>Username</label>
+              <div class="ink-line"><input type="text" id="login-user" placeholder="your name…" autocomplete="off"></div>
+            </div>
+            <div class="field-group">
+              <label>Password</label>
+              <div class="ink-line"><input type="password" id="login-pass" placeholder="••••••••"></div>
+            </div>
+            <div class="auth-error hidden" id="login-error">Incorrect credentials</div>
+            <button class="open-diary-btn" onclick="doLogin()">
+              <span>Open My Diary</span>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <!-- Signup Form -->
+          <div class="auth-form hidden" id="form-signup">
+            <div class="field-group">
+              <label>Your Name</label>
+              <div class="ink-line"><input type="text" id="signup-name" placeholder="full name…" autocomplete="off"></div>
+            </div>
+            <div class="field-group">
+              <label>Username</label>
+              <div class="ink-line"><input type="text" id="signup-user" placeholder="choose a username…" autocomplete="off"></div>
+            </div>
+            <div class="field-group">
+              <label>Password</label>
+              <div class="ink-line"><input type="password" id="signup-pass" placeholder="create password…"></div>
+            </div>
+            <div class="auth-error hidden" id="signup-error">Username already taken</div>
+            <button class="open-diary-btn" onclick="doSignup()">
+              <span>Begin My Journey</span>
+              <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="cover-year" id="cover-year"></div>
+        </div>
+      </div>
+
+      <!-- BACK COVER -->
+      <div class="book-cover back-cover">
+        <div class="back-texture"></div>
+      </div>
+
+      <!-- PAGES STACK (visible from side) -->
+      <div class="pages-stack"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ███ DIARY APP ███ -->
+<div id="app-screen" class="hidden">
+
+  <!-- TOP BAR -->
+  <header id="topbar">
+    <div class="tb-left">
+      <span class="tb-brand">Mind · Track</span>
+      <span class="tb-owner" id="tb-owner"></span>
+    </div>
+    <nav class="tb-right">
+      <button class="tb-btn" onclick="toggleTheme()" id="theme-btn" title="Toggle theme">
+        <span id="theme-icon">☽</span>
+      </button>
+      <button class="tb-btn" onclick="toggleSidebar()" title="Past entries">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="1.5" rx="0.75" fill="currentColor"/><rect x="2" y="7" width="9" height="1.5" rx="0.75" fill="currentColor"/><rect x="2" y="11" width="11" height="1.5" rx="0.75" fill="currentColor"/></svg>
+      </button>
+      <button class="tb-btn" onclick="doLogout()" title="Lock diary">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="4" y="7" width="8" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- FLIPBOOK CONTAINER -->
+  <div id="flipbook-container">
+    <div id="flipbook">
+
+      <!-- PAGE STACK SHADOW LAYERS -->
+      <div class="page-shadow page-shadow-3"></div>
+      <div class="page-shadow page-shadow-2"></div>
+      <div class="page-shadow page-shadow-1"></div>
+
+      <!-- LEFT PAGE (back of previous) -->
+      <div class="diary-page left-page" id="left-page">
+        <div class="page-margin-line"></div>
+        <div class="page-ruled-lines"></div>
+        <div class="page-content" id="left-content">
+          <!-- filled by JS -->
+        </div>
+        <div class="page-number left-pgnum" id="left-pgnum"></div>
+        <div class="page-curl left-curl"></div>
+      </div>
+
+      <!-- RIGHT PAGE (front of current) -->
+      <div class="diary-page right-page" id="right-page">
+        <div class="page-ruled-lines"></div>
+        <div class="page-content" id="right-content">
+          <!-- filled by JS -->
+        </div>
+        <div class="page-number right-pgnum" id="right-pgnum"></div>
+        <div class="page-curl right-curl"></div>
+
+        <!-- FLIP ZONE (drag corner) -->
+        <div class="flip-corner" id="flip-corner" title="Click or drag to flip">
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 20L20 4M14 4h6v6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- FLIPPING PAGE (animated) -->
+      <div class="diary-page flip-page" id="flip-page">
+        <div class="page-ruled-lines"></div>
+        <div class="flip-front page-content" id="flip-front"></div>
+        <div class="flip-back page-content" id="flip-back"></div>
+        <div class="page-curl right-curl"></div>
+      </div>
+
+      <!-- BOOK SPINE -->
+      <div class="book-center-spine"></div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <div id="nav-bar">
+    <button class="nav-btn" id="btn-prev" onclick="prevPage()" disabled>
+      <svg width="20" height="20" viewBox="0 0 20 20"><path d="M13 4L7 10l6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="nav-info">
+      <span id="nav-date"></span>
+      <span class="nav-sep">·</span>
+      <span id="nav-count"></span>
+    </div>
+    <button class="nav-btn" id="btn-next" onclick="nextPage()">
+      <svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="nav-btn new-btn" onclick="addNewEntry()" title="New entry">
+      <svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <span>My Entries</span>
+      <button onclick="toggleSidebar()" class="sidebar-close">✕</button>
+    </div>
+    <div class="sidebar-search">
+      <input type="text" id="search-input" placeholder="Search…" oninput="renderSidebar()">
+    </div>
+    <div id="entry-list"></div>
+  </aside>
+  <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- SAVE TOAST -->
+  <div id="save-toast">✓ Saved</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
